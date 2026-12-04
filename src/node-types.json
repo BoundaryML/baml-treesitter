@@ -1016,32 +1016,6 @@
     }
   },
   {
-    "type": "client_value_declaration",
-    "named": true,
-    "fields": {
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      },
-      "value": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "_expression",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
     "type": "coalesce_expression",
     "named": true,
     "fields": {
@@ -2974,10 +2948,6 @@
         },
         {
           "type": "client_declaration",
-          "named": true
-        },
-        {
-          "type": "client_value_declaration",
           "named": true
         },
         {

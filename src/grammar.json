@@ -39,10 +39,6 @@
         },
         {
           "type": "SYMBOL",
-          "name": "client_value_declaration"
-        },
-        {
-          "type": "SYMBOL",
           "name": "generator_declaration"
         },
         {
@@ -1175,51 +1171,6 @@
           "value": ">"
         }
       ]
-    },
-    "client_value_declaration": {
-      "type": "PREC_RIGHT",
-      "value": 0,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "STRING",
-            "value": "client"
-          },
-          {
-            "type": "FIELD",
-            "name": "name",
-            "content": {
-              "type": "SYMBOL",
-              "name": "identifier"
-            }
-          },
-          {
-            "type": "STRING",
-            "value": "="
-          },
-          {
-            "type": "FIELD",
-            "name": "value",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_expression"
-            }
-          },
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "STRING",
-                "value": ";"
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
-          }
-        ]
-      }
     },
     "generator_declaration": {
       "type": "SEQ",
