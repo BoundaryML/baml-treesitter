@@ -75,6 +75,13 @@
       "type": "SEQ",
       "members": [
         {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "attribute"
+          }
+        },
+        {
           "type": "STRING",
           "value": "class"
         },
@@ -149,10 +156,6 @@
         },
         {
           "type": "SYMBOL",
-          "name": "block_attribute"
-        },
-        {
-          "type": "SYMBOL",
           "name": "empty_statement"
         }
       ]
@@ -163,6 +166,13 @@
       "content": {
         "type": "SEQ",
         "members": [
+          {
+            "type": "REPEAT",
+            "content": {
+              "type": "SYMBOL",
+              "name": "attribute"
+            }
+          },
           {
             "type": "FIELD",
             "name": "name",
@@ -192,13 +202,6 @@
             }
           },
           {
-            "type": "REPEAT",
-            "content": {
-              "type": "SYMBOL",
-              "name": "attribute"
-            }
-          },
-          {
             "type": "CHOICE",
             "members": [
               {
@@ -225,6 +228,13 @@
     "enum_declaration": {
       "type": "SEQ",
       "members": [
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "attribute"
+          }
+        },
         {
           "type": "STRING",
           "value": "enum"
@@ -265,10 +275,6 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "block_attribute"
-              },
-              {
-                "type": "SYMBOL",
                 "name": "empty_statement"
               }
             ]
@@ -287,18 +293,18 @@
         "type": "SEQ",
         "members": [
           {
+            "type": "REPEAT",
+            "content": {
+              "type": "SYMBOL",
+              "name": "attribute"
+            }
+          },
+          {
             "type": "FIELD",
             "name": "name",
             "content": {
               "type": "SYMBOL",
               "name": "identifier"
-            }
-          },
-          {
-            "type": "REPEAT",
-            "content": {
-              "type": "SYMBOL",
-              "name": "attribute"
             }
           },
           {
@@ -328,6 +334,13 @@
     "interface_declaration": {
       "type": "SEQ",
       "members": [
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "attribute"
+          }
+        },
         {
           "type": "STRING",
           "value": "interface"
@@ -447,10 +460,6 @@
               {
                 "type": "SYMBOL",
                 "name": "associated_type_declaration"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "block_attribute"
               },
               {
                 "type": "SYMBOL",
@@ -1899,39 +1908,6 @@
         {
           "type": "STRING",
           "value": "@"
-        },
-        {
-          "type": "FIELD",
-          "name": "name",
-          "content": {
-            "type": "SYMBOL",
-            "name": "attribute_name"
-          }
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "FIELD",
-              "name": "arguments",
-              "content": {
-                "type": "SYMBOL",
-                "name": "attribute_arguments"
-              }
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        }
-      ]
-    },
-    "block_attribute": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "@@"
         },
         {
           "type": "FIELD",
@@ -3458,8 +3434,12 @@
           {
             "type": "IMMEDIATE_TOKEN",
             "content": {
-              "type": "PATTERN",
-              "value": "[ \\t]*@"
+              "type": "PREC",
+              "value": 1,
+              "content": {
+                "type": "PATTERN",
+                "value": "[ \\t]*@"
+              }
             }
           },
           {

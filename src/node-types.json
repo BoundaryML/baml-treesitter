@@ -707,32 +707,6 @@
     }
   },
   {
-    "type": "block_attribute",
-    "named": true,
-    "fields": {
-      "arguments": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "attribute_arguments",
-            "named": true
-          }
-        ]
-      },
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "attribute_name",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
     "type": "boolean",
     "named": true,
     "fields": {}
@@ -885,10 +859,6 @@
       "required": false,
       "types": [
         {
-          "type": "block_attribute",
-          "named": true
-        },
-        {
           "type": "empty_statement",
           "named": true
         },
@@ -941,6 +911,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "attribute",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -1387,10 +1367,6 @@
       "required": false,
       "types": [
         {
-          "type": "block_attribute",
-          "named": true
-        },
-        {
           "type": "empty_statement",
           "named": true
         },
@@ -1425,6 +1401,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "attribute",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -2072,10 +2058,6 @@
           "named": true
         },
         {
-          "type": "block_attribute",
-          "named": true
-        },
-        {
           "type": "empty_statement",
           "named": true
         },
@@ -2126,9 +2108,13 @@
       }
     },
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": false,
       "types": [
+        {
+          "type": "attribute",
+          "named": true
+        },
         {
           "type": "requires_clause",
           "named": true
@@ -3905,10 +3891,6 @@
   },
   {
     "type": "@",
-    "named": false
-  },
-  {
-    "type": "@@",
     "named": false
   },
   {
