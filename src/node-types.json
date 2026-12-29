@@ -1319,25 +1319,6 @@
     }
   },
   {
-    "type": "dynamic_type_declaration",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "class_declaration",
-          "named": true
-        },
-        {
-          "type": "enum_declaration",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "else_clause",
     "named": true,
     "fields": {
@@ -3173,10 +3154,6 @@
         {
           "type": "config_entry",
           "named": true
-        },
-        {
-          "type": "type_builder_block",
-          "named": true
         }
       ]
     }
@@ -3416,33 +3393,6 @@
         },
         {
           "type": "named_type_argument",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "type_builder_block",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "class_declaration",
-          "named": true
-        },
-        {
-          "type": "dynamic_type_declaration",
-          "named": true
-        },
-        {
-          "type": "enum_declaration",
-          "named": true
-        },
-        {
-          "type": "type_alias_declaration",
           "named": true
         }
       ]
@@ -3980,10 +3930,6 @@
     "named": false
   },
   {
-    "type": "dynamic",
-    "named": false
-  },
-  {
     "type": "else",
     "named": false
   },
@@ -4133,10 +4079,6 @@
   },
   {
     "type": "type",
-    "named": false
-  },
-  {
-    "type": "type_builder",
     "named": false
   },
   {

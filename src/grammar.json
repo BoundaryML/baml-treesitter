@@ -1617,10 +1617,6 @@
             "members": [
               {
                 "type": "SYMBOL",
-                "name": "type_builder_block"
-              },
-              {
-                "type": "SYMBOL",
                 "name": "config_entry"
               },
               {
@@ -1666,69 +1662,6 @@
             "type": "SYMBOL",
             "name": "test_body"
           }
-        }
-      ]
-    },
-    "type_builder_block": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "type_builder"
-        },
-        {
-          "type": "STRING",
-          "value": "{"
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "class_declaration"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "enum_declaration"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "dynamic_type_declaration"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "type_alias_declaration"
-              }
-            ]
-          }
-        },
-        {
-          "type": "STRING",
-          "value": "}"
-        }
-      ]
-    },
-    "dynamic_type_declaration": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "dynamic"
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "class_declaration"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "enum_declaration"
-            }
-          ]
         }
       ]
     },
@@ -1939,22 +1872,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "identifier"
-            },
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "STRING",
-                "value": "dynamic"
-              },
-              "named": true,
-              "value": "identifier"
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "identifier"
         },
         {
           "type": "REPEAT",
