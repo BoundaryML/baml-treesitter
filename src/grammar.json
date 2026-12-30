@@ -35,6 +35,14 @@
         },
         {
           "type": "SYMBOL",
+          "name": "macro_declaration"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "macro_attribute"
+        },
+        {
+          "type": "SYMBOL",
           "name": "type_alias_declaration"
         },
         {
@@ -136,6 +144,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "macro_attribute"
+        },
+        {
+          "type": "SYMBOL",
           "name": "implements_block"
         },
         {
@@ -161,8 +173,31 @@
             "type": "FIELD",
             "name": "name",
             "content": {
-              "type": "SYMBOL",
-              "name": "identifier"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "identifier"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "STRING",
+                        "value": "throws"
+                      },
+                      {
+                        "type": "STRING",
+                        "value": "implements"
+                      }
+                    ]
+                  },
+                  "named": true,
+                  "value": "identifier"
+                }
+              ]
             }
           },
           {
@@ -435,6 +470,10 @@
               },
               {
                 "type": "SYMBOL",
+                "name": "macro_attribute"
+              },
+              {
+                "type": "SYMBOL",
                 "name": "associated_type_declaration"
               },
               {
@@ -656,6 +695,10 @@
               },
               {
                 "type": "SYMBOL",
+                "name": "macro_attribute"
+              },
+              {
+                "type": "SYMBOL",
                 "name": "associated_type_declaration"
               },
               {
@@ -822,6 +865,56 @@
           }
         ]
       }
+    },
+    "macro_declaration": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "macro"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "function_declaration"
+        }
+      ]
+    },
+    "macro_attribute": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "#["
+        },
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "SYMBOL",
+            "name": "attribute_name"
+          }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "arguments",
+              "content": {
+                "type": "SYMBOL",
+                "name": "attribute_arguments"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "STRING",
+          "value": "]"
+        }
+      ]
     },
     "parameter_list": {
       "type": "SEQ",
@@ -2590,6 +2683,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "quote_expression"
+        },
+        {
+          "type": "SYMBOL",
           "name": "throw_expression"
         },
         {
@@ -2612,8 +2709,25 @@
           },
           "named": true,
           "value": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "quote_identifier"
+          },
+          "named": true,
+          "value": "identifier"
         }
       ]
+    },
+    "quote_identifier": {
+      "type": "PREC_DYNAMIC",
+      "value": -1,
+      "content": {
+        "type": "STRING",
+        "value": "quote"
+      }
     },
     "const_identifier": {
       "type": "PREC_DYNAMIC",
@@ -3046,6 +3160,15 @@
                 {
                   "type": "SYMBOL",
                   "name": "identifier"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "quote_identifier"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
                 {
                   "type": "SYMBOL",
@@ -4932,6 +5055,27 @@
         }
       ]
     },
+    "quote_expression": {
+      "type": "PREC_DYNAMIC",
+      "value": 1,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "quote"
+          },
+          {
+            "type": "FIELD",
+            "name": "body",
+            "content": {
+              "type": "SYMBOL",
+              "name": "block"
+            }
+          }
+        ]
+      }
+    },
     "throw_expression": {
       "type": "PREC_RIGHT",
       "value": 0,
@@ -6457,6 +6601,10 @@
     [
       "_expression",
       "spawn_expression"
+    ],
+    [
+      "quote_identifier",
+      "quote_expression"
     ]
   ],
   "precedences": [],
